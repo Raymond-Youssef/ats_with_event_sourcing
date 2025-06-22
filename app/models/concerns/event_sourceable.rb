@@ -14,8 +14,6 @@ module EventSourceable
 
     def status = latest_event&.status || default_status
 
-    def metadata = latest_event&.metadata || {}
-
     def latest_event = events.first
 
     def default_status

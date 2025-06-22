@@ -10,7 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_06_22_095110) do
+ActiveRecord::Schema[8.0].define(version: 2025_06_22_095900) do
+  create_table "events", force: :cascade do |t|
+    t.string "type", null: false
+    t.string "eventable_type", null: false
+    t.integer "eventable_id", null: false
+    t.json "metadata", default: {}, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_events_on_created_at"
+    t.index ["eventable_type", "eventable_id"], name: "index_events_on_eventable"
+  end
+
   create_table "jobs", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false

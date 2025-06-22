@@ -5,4 +5,8 @@ class Event < ApplicationRecord
 
   validates :status, presence: true
   validates :eventable, presence: true
+
+  def status
+    self.class.name.demodulize.underscore
+  end
 end

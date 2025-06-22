@@ -3,6 +3,10 @@
 class Job < ApplicationRecord
   include EventSourceable
 
+  has_many :applications
+
+  validates :name, presence: true
+
   def default_status
     'deactivated'
   end

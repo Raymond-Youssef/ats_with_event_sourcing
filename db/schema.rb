@@ -10,7 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_06_22_095900) do
+ActiveRecord::Schema[8.0].define(version: 2025_06_22_105027) do
+  create_table "applications", force: :cascade do |t|
+    t.string "candidate_name", null: false
+    t.integer "job_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["job_id"], name: "index_applications_on_job_id"
+  end
+
   create_table "events", force: :cascade do |t|
     t.string "type", null: false
     t.string "eventable_type", null: false
@@ -28,4 +36,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_06_22_095900) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
+
+  add_foreign_key "applications", "jobs"
 end

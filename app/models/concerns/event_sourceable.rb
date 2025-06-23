@@ -4,17 +4,27 @@ module EventSourceable
 
   included do
     has_many :events, as: :eventable, dependent: :destroy, class_name: '::Event'
+    has_one :latest_event, class_name: '::Event', as: :eventable
+
+    scope :filter_by_status, ->(status) {
+      event_tracker = fetch_event_tracker!(status)
+      includes(:latest_event).where(events: { type: event_tracker })
+    }
 
     def update_status!(status, **metadata)
-      new_event = self.class.statuses_map[status]
-      raise ArgumentError, "Invalid status: #{status}" unless new_event
+      event_tracker = self.class.fetch_event_tracker!(status)
 
-      new_event.create!(eventable: self, metadata:)
+      event_tracker.create!(eventable: self, metadata:)
     end
 
     def status = latest_event&.status || default_status
 
-    def latest_event = events.first
+    def self.fetch_event_tracker!(status)
+      event_tracker = statuses_map[status]
+      raise ArgumentError, "Invalid status: #{status}" unless event_tracker
+
+      event_tracker
+    end
 
     def default_status
       raise NotImplementedError, "#{self.class} must implement the default_status method"

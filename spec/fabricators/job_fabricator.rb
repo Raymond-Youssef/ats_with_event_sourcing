@@ -1,4 +1,4 @@
 Fabricator(:job) do
-  name "Software Developer"
-  description "Join our amazing team"
+  name { Faker::Job.title }
+  description 'What an amazing job!'
 end

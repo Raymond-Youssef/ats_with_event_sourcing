@@ -9,13 +9,13 @@ class Job < ApplicationRecord
 
   scope :with_applications_stats, -> {
     select("jobs.*", "
-      COUNT(*) FILTER (WHERE events.type = '#{Application::Event::Hired.name}') as hired_count,
-      COUNT(*) FILTER (WHERE events.type = '#{Application::Event::Rejected.name}') as rejected_count,
+      COUNT(*) FILTER (WHERE events.type = '#{Application::Event::Hired.name}') as hired_candidates_count,
+      COUNT(*) FILTER (WHERE events.type = '#{Application::Event::Rejected.name}') as rejected_candidates_count,
       COUNT(*) FILTER (
         WHERE events.type NOT IN ('#{Application::Event::Hired.name}', '#{Application::Event::Rejected.name}')
-          OR events.type IS NULL
-      ) as ongoing_count").
-      left_joins(applications: :events).
+          OR (applications.id IS NOT NULL AND events.id IS NULL)
+      ) as ongoing_applications_count").
+      left_joins(applications: :latest_event).
       group("jobs.id")
   }
 

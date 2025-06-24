@@ -1,4 +1,6 @@
 class JobSerializer
+  SELECTED_ATTRIBUTES = %i[id name status hired_candidates_count rejected_candidates_count ongoing_applications_count].freeze
+
   def self.collection(jobs)
     jobs.
       includes(:latest_event).
@@ -11,11 +13,7 @@ class JobSerializer
   end
 
   def as_json
-    {
-      id: job.id,
-      name: job.name,
-      status: job.status,
-    }
+    job.slice(*SELECTED_ATTRIBUTES)
   end
 
   private

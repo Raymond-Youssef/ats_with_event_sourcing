@@ -1,6 +1,6 @@
 Rails.application.routes.draw do
-  get "applications", to: "api/v1/applications#index", as: :applications_index
-  get "jobs", to: "api/v1/jobs#index", as: :jobs_index
+  get "api/v1/applications", to: "api/v1/applications#index", as: :applications_index
+  get "api/v1/jobs", to: "api/v1/jobs#index", as: :jobs_index
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

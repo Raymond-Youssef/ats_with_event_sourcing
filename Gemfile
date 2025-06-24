@@ -41,4 +41,5 @@ group :development, :test do
 
   gem 'rspec-rails'
   gem 'fabrication'
+  gem 'faker'
 end

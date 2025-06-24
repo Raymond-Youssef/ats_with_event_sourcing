@@ -8,7 +8,7 @@ module EventSourceable
 
     scope :filter_by_status, ->(status) {
       event_tracker = fetch_event_tracker!(status)
-      includes(:latest_event).where(events: { type: event_tracker })
+      includes(:latest_event).where(events: { type: event_tracker.name })
     }
 
     def update_status!(status, **metadata)

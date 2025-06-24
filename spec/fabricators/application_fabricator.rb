@@ -1,4 +1,4 @@
 Fabricator(:application) do
   job
-  candidate_name "John Doe"
+  candidate_name { Faker::Name.name }
 end
